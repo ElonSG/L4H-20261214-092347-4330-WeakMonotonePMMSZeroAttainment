@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-092347-4330-WeakMonotonePMMSZeroAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "df5f19d5ea6cae633c22cf0ce9e394b0d517c5e686c4408f42eb2c64796182b2",
+      "source": {
+        "revision": "6c78a5090edb9fab0cab3868cd69f1bedb5fcd64",
+        "path": "README.md",
+        "sha256": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, third open problem, final clause, PDF page 7. Section 3.3, PDF page 5, repeats the same question.",
+        "prior_credit": "Wu, Hou and Dong posed this question in arXiv v1. Their Theorem 3 establishes the zero infimum, and Proposition 3 and Appendix A.7 give the proved attainment boundary cases and the binary support reduction. The surplus-three solver outputs in Appendix A.7 are reported as uncertified."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 3$ and $m\\ge n+3$, does there exist a profile of normalized weakly monotone valuations for $n$ agents and $m$ indivisible goods whose optimal pairwise maximin share (PMMS) approximation factor is exactly zero?",
+          "title": "Zero attainment for weakly monotone pairwise maximin share",
+          "value": "This asks whether, at every size in the specified range, a single valuation profile has zero best allocation score. By Appendix A.7 this is equivalent to asking for a binary monotone profile with no exact PMMS allocation at each size."
+        },
+        "zh": {
+          "statement": "对每一对满足 $n\\ge 3$ 和 $m\\ge n+3$ 的整数，是否存在由 $n$ 名参与者对 $m$ 件不可分物品的归一化弱单调赋值组成的剖面，使其最优两两最大最小份额（PMMS）近似因子恰为零？",
+          "title": "弱单调赋值下的两两最大最小份额零值能否达到？",
+          "value": "本题问在指定范围的每个规模上，能否找到一个最优分配分数为零的赋值剖面。由附录 A.7，这等价于问每个规模是否存在一个无精确 PMMS 分配的二值单调剖面。"
+        }
+      }
+    }
+  }
 }
