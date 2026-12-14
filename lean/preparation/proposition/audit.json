@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "三人六件在内。两人或仅两件余量在本题范围之外。",
+      "clause": "size-bounds",
+      "conclusion": "每个合法规模各自进入后续剖面的存在量词。",
+      "definitions": "自然数不等式 n + 3 ≤ m 对应整数人数和物品数条件 m − n ≥ 3。",
+      "dependencies": "使用自然数和通常的加法、序关系。",
+      "hypotheses": "人数至少三且余量至少三，两个不等式均包含等号。",
+      "nonvacuity": "取 n = 3、m = 6 即满足两个前提。",
+      "quantifiers": "先全称量化 n 和 m，再在各自满足两个规模约束时要求结论。",
+      "scope_and_credit": "吴、侯、董第 6 节第 3 项末分句给出这两个界限，第 3.3 节末段再次写明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取正幂所得的剖面序列可以逼近零。存在量词要求在该固定规模上取到一个零值剖面。",
+      "clause": "profile-existence",
+      "conclusion": "单个剖面的最优因子达到零。每个规模可以使用不同的剖面。",
+      "definitions": "剖面为每名参与者给出一个定义在全部物品子集上的赋值。",
+      "dependencies": "使用 WeakMonotonePMMS.Profile 和 WeakMonotonePMMS.NormalizedMonotone。",
+      "hypotheses": "v 同时满足 NormalizedMonotone 和后续逐分配的条件。",
+      "nonvacuity": "归一化和弱单调本身容许全零剖面。它的每个分配得一，逐分配条件有实质内容。",
+      "quantifiers": "在固定 n、m 后存在一个剖面 v。后续每个 owner 共用该 v，见证的有序对和二分可以随 owner 变化。",
+      "scope_and_credit": "第 3.3 节定理 3 确定固定规模下确界，第 6 节所问的是该下确界的达到。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零、有理值以及无理的非负实值均可表达，空集也是有效输入。",
+      "clause": "valuation-domain",
+      "conclusion": "冻结表示保留全部非负实值赋值的选择。",
+      "definitions": "Fin n 对应论文的参与者标签集，Fin m 对应物品标签集。Finset (Fin m) 穷尽物品子集，每个值属于 NNReal。",
+      "dependencies": "使用 Mathlib 的 Fin、Finset 和 NNReal。",
+      "hypotheses": "域为不可分物品的子集，值域为全体非负实数。",
+      "nonvacuity": "这两个有限类型和空子集的取值容许全零赋值。",
+      "quantifiers": "v 对每个 i 以及每个物品子集有一个值。",
+      "scope_and_credit": "对应第 2 节的赋值约定。附录 A.7 的二值化是一个数学等价结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "归一化只规定空集值，非空束允许赋值为零。",
+      "clause": "normalization",
+      "conclusion": "每个参与者评价自己的空束或空二分侧时都得到零。",
+      "definitions": "∅ 是空物品子集，零是非负实数的零。",
+      "dependencies": "使用 Finset 的空集与 NNReal 的零。",
+      "hypotheses": "对入域剖面的每一行都施加空集归一化。",
+      "nonvacuity": "空集存在于每个子集域，全零函数满足归一化。",
+      "quantifiers": "对所有 i 均要求 v i ∅ = 0。",
+      "scope_and_credit": "对应第 2 节的 normalised 定义和冻结 README 的归一化约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 S = T 时条件自动成立，严格包含也容许两束等值。",
+      "clause": "weak-monotonicity",
+      "conclusion": "对同一参与者，扩大物品束只能维持或增加其赋值。冻结目标用非严格不等式保留相同赋值的情形。",
+      "definitions": "Finset 的子集关系表达物品束的包含，≤ 是非负实数的次序。",
+      "dependencies": "使用包含关系和非负实数的非严格次序。",
+      "hypotheses": "归一化与弱单调以合取同时要求。",
+      "nonvacuity": "常值零行满足弱单调，二值支持也能保留弱单调。",
+      "quantifiers": "对每个 i 和所有 S、T，在 S ⊆ T 时要求 v i S ≤ v i T。",
+      "scope_and_credit": "对应第 2 节的 monotone 类。命题 3 关于严格单调的正性属于另一个类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有物品映入的标签对应空束，全部物品可以落在一个束内。",
+      "clause": "complete-allocations",
+      "conclusion": "原像互不相交且并成全部物品。每个有标签的完整划分反过来唯一确定 owner。",
+      "definitions": "bundle 将 Finset.univ 按所有者标签过滤得到该标签的原像。",
+      "dependencies": "使用 Finset.univ、filter 和参与者标签的相等判定。",
+      "hypotheses": "所有权函数的定义域涵盖全部物品，值域为参与者。",
+      "nonvacuity": "至少一名参与者时常值函数已经提供一个完整分配，本题至少三名。",
+      "quantifiers": "目标遍历每个 owner，允许每件物品独立选择一个参与者标签。",
+      "scope_and_credit": "对应第 2 节 PDF 第 3 页的完整带标签分配约定，保留论文的空束。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二分容许空侧。由于空集值为零，有空侧的切分无法见证正基准。",
+      "clause": "two-way-benchmark",
+      "conclusion": "见证给出正的两路基准，任意正基准都能选出这样的见证。",
+      "definitions": "left 与 pool 的相对补集构成互斥且覆盖 pool 的两侧。有限二分的最大最小值为正，等价于存在两侧值均为正的二分。",
+      "dependencies": "使用有限子集枚举、相对补集和有限非空集上最大值的可达性。",
+      "hypotheses": "pool 是 i、j 的两束并集，left 必须是 pool 的子集。",
+      "nonvacuity": "每个 pool 至少有由空子集给出的一种切分，故最大值可取。空池的基准为零。",
+      "quantifiers": "对有序 i、j 先要求相异，再对两束并集内的候选子集取二分见证。两侧均由 i 评价。",
+      "scope_and_credit": "对应第 2 节的两路最大最小份额与定义 1 的有序比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若没有正基准有序对，分配分数定义为一，此时也无法给出零分对。",
+      "clause": "allocation-score",
+      "conclusion": "分配分数等于零当且仅当存在 ZeroScorePair。",
+      "definitions": "正分母下，自束值除以基准并与一取最小，结果为零当且仅当自束值为零。",
+      "dependencies": "使用有限最小值、正分母下的非负除法和两路基准的正性等价。",
+      "hypotheses": "两侧正值保证基准严格为正，所有赋值非负保证所有有效比值也非负。",
+      "nonvacuity": "自束价值为零仍须配合正基准才能产生该见证。每个分配至少有一个适用的计分分支。",
+      "quantifiers": "冻结见证在固定 owner 下存在一个相异有序对，等价于在正基准有序对的有限指标集上找到一项零值。",
+      "scope_and_credit": "对应 §2 定义 1 后的分数约定，冻结稿使用其零值判据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只要有一个分配得正分，最优因子就为正。有分配得一时最优因子为一。",
+      "clause": "optimal-factor",
+      "conclusion": "最大分数为零当且仅当每个完整分配的分数均为零。",
+      "definitions": "单个分配的分数属于闭区间从零到一。有限非空分配集上的最大值是剖面的最优因子。",
+      "dependencies": "使用所有权函数的有限性、常值函数的存在、分数非负性及逐分配零分等价。",
+      "hypotheses": "每个物品必须分给一名参与者。采用论文对零基准的中性计分。",
+      "nonvacuity": "至少一个 owner 存在，所以全称条件遍历一个非空集合，最大值也有定义。",
+      "quantifiers": "最优值在同一剖面下对全体 owner 取最大。每个 owner 都要有零分对。",
+      "scope_and_credit": "对应第 2 节剖面分数定义和第 6 节末分句的最优近似因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三人六件已经是必答实例。命题 3 已处理较低余量边界，附录 A.7 对余量三给条件性不达到论证。",
+      "clause": "zero-attainment",
+      "conclusion": "每个完整分配都有该见证，等价于所选剖面的最优值恰为零。这给出开放问句的肯定命题。",
+      "definitions": "ZeroScorePair 合取相异性、自束零值、切分子集条件和两侧严格正值。",
+      "dependencies": "使用正基准的有限见证、截断比值的零值判据以及非负分数的外层最大值等价。附录 A.7 的二值化是进一步的数学等价。",
+      "hypotheses": "剖面满足归一化弱单调，所有权函数表示完整带标签划分。",
+      "nonvacuity": "即使存在空束也须见证正基准。全零剖面没有任何正基准，无法满足该结论。",
+      "quantifiers": "顺序是对所有合法 n、m 取一个 v，再对每个 owner 取相异的 i、j，最后对该对取一个 left。i 的同一行同时评价自束和二分两侧。",
+      "scope_and_credit": "署名为 Haoyu Wu、Zhe Hou 和 Jin Song Dong。两项无独立证明证书的 UNSAT 报告保留在既有研究边界中。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "727f16d63219e00a7aa3246b2a71c9a0cc32dd623fb96910887893d86f785347",
+  "repository": "lean4human/L4H-20261214-092347-4330-WeakMonotonePMMSZeroAttainment",
+  "reviewer_operation": "site-review-Smy014T8j2mkpLLiMI9-JbetnsqtqX8YqvYSVNyHWUY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对固定 PDF 封面、arXiv v1 标记和正文，作者为 Haoyu Wu、Zhe Hou 和 Jin Song Dong，原题为 Sharp Nonexistence Threshold and Constant-Surplus Lifting for Pairwise Maximin Share，版本日期为 2026 年 12 月 9 日。第 6 节第 3 项末分句（PDF 第 7 页）覆盖本题的完整范围，第 3.3 节末段（PDF 第 5 页）重复该范围。该项前半另问次模和加权覆盖类在 m = n + 2 时的精确下确界。第 2 节（PDF 第 2–3 页）及定义 1 后的公式核实了非负实值、空集归一化、弱单调、完整带标签分配、空束、相异有序对、由第一位参与者评价的有限二分、正基准对的截断比值、无正基准对时取一和对所有完整分配取最大。登记稿英文题面、定义和出处与冻结 README 一致。登记稿中文逐项保留相同的数学公式、量词顺序、端点与计分约定，两种语言的题面、定义及引文也与修订发布请求一致。作者、题名、版本、PDF 页码及各引文定位与论文核对一致。\n\n逐条证据覆盖规模、剖面及其取值域、归一化、弱单调、完整分配、各有序对的基准、分配分数、最优因子和零值见证。固定分配的正基准等价于有限二分中存在两侧皆正的一项。正基准上的截断比值恰在自束值为零时取零，且空最小值取一，因此内层零分等价于 ZeroScorePair 的存在。外层在有限非空的完整分配集合上取最大，分数全非负，所以最优因子取零等价于对所有 owner 存在该见证。自然数上的两条规模界限与原题的整数范围等价。剖面先于分配选取，有序对与二分由具体分配决定。由此两种表述在同一假设下双向蕴含。\n\n第 3.3 节定理 3（PDF 第 4–5 页）给出固定规模的下确界。命题 3（PDF 第 5 页）给出两人至少四件时的弱单调可达、至少三人且余量两件时逐剖面为正及物品数至少等于人数时严格单调逐剖面为正。附录 A.7（PDF 第 9–10 页）证明正值指示二值化保留原分配是否得正分，这等价于该分配在二值剖面下是否满足精确 PMMS。余量三推广明标为条件性，依赖无独立证明证书的三人六件完整二值普查和四人七件受限普查。后者限定单件赋值为零并只考虑至多两件的候选束。若三人六件的完整结果得到独立证明，二值化即可将这一最小入域规模用于否证全称肯定命题。固定论文和所给复核材料仍保留该问题的开放地位。\n\n冻结 Target.lean 逐字节等同修订实现及其发布请求解码后的 Lean 陈述，其 SHA-256 与待评审上下文及前次评审一致。冻结登记与修订请求的引文、来源署名、题面和公式一致。冻结登记额外列出双语组合数学学科标签。",
+  "source_digest": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe",
+  "target_id": "proposition"
+}
