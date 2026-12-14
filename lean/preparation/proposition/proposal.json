@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 3$ and $m\\ge n+3$,",
+      "id": "size-bounds",
+      "lean_fragment": "  ∀ n m : ℕ, 3 ≤ n → n + 3 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a profile of normalized weakly monotone valuations for $n$ agents and $m$ indivisible goods",
+      "id": "profile-existence",
+      "lean_fragment": "    ∃ v : WeakMonotonePMMS.Profile n m, WeakMonotonePMMS.NormalizedMonotone v ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each valuation $v_i$ maps subsets of the goods to nonnegative reals",
+      "id": "valuation-domain",
+      "lean_fragment": "abbrev WeakMonotonePMMS.Profile (n m : ℕ) := Fin n → Finset (Fin m) → NNReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v_i(\\varnothing)=0$",
+      "id": "normalization",
+      "lean_fragment": "def WeakMonotonePMMS.NormalizedMonotone {n m : ℕ} (v : WeakMonotonePMMS.Profile n m) : Prop :=\n  ∀ i : Fin n, v i ∅ = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v_i(S)\\le v_i(T)$ for $S\\subseteq T$.",
+      "id": "weak-monotonicity",
+      "lean_fragment": "def WeakMonotonePMMS.NormalizedMonotone {n m : ℕ} (v : WeakMonotonePMMS.Profile n m) : Prop :=\n  ∀ i : Fin n, v i ∅ = 0 ∧\n    ∀ S T : Finset (Fin m), S ⊆ T → v i S ≤ v i T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An allocation $A=(A_1,\\ldots,A_n)$ is a complete labelled partition, with empty bundles allowed.",
+      "id": "complete-allocations",
+      "lean_fragment": "def WeakMonotonePMMS.bundle {n m : ℕ} (owner : Fin m → Fin n) (i : Fin n) : Finset (Fin m) :=\n  Finset.univ.filter fun g => owner g = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered pair $i\\ne j$, write $U=A_i\\cup A_j$ and $\\mu_i^{(2)}(U)=\\max_{T\\subseteq U}\\min\\{v_i(T),v_i(U\\setminus T)\\}$.",
+      "id": "two-way-benchmark",
+      "lean_fragment": "  let pool := WeakMonotonePMMS.bundle owner i ∪ WeakMonotonePMMS.bundle owner j\n  i ≠ j ∧ v i (WeakMonotonePMMS.bundle owner i) = 0 ∧\n    ∃ left : Finset (Fin m),\n      left ⊆ pool ∧ 0 < v i left ∧ 0 < v i (pool \\ left)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The allocation score is the minimum of $\\min\\{1,v_i(A_i)/\\mu_i^{(2)}(U)\\}$ over ordered pairs with positive benchmark, with minimum $1$ if there are no such pairs.",
+      "id": "allocation-score",
+      "lean_fragment": "def WeakMonotonePMMS.ZeroScorePair {n m : ℕ} (v : WeakMonotonePMMS.Profile n m)\n    (owner : Fin m → Fin n) (i j : Fin n) : Prop :=\n  let pool := WeakMonotonePMMS.bundle owner i ∪ WeakMonotonePMMS.bundle owner j\n  i ≠ j ∧ v i (WeakMonotonePMMS.bundle owner i) = 0 ∧\n    ∃ left : Finset (Fin m),\n      left ⊆ pool ∧ 0 < v i left ∧ 0 < v i (pool \\ left)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The optimal factor $\\rho(v)$ is the maximum of the allocation score over all complete allocations.",
+      "id": "optimal-factor",
+      "lean_fragment": "      ∀ owner : Fin m → Fin n,\n        ∃ i j : Fin n, WeakMonotonePMMS.ZeroScorePair v owner i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $\\rho(v)=0$ if every complete allocation has an ordered pair $i\\ne j$ with $v_i(A_i)=0$ and a bipartition of $A_i\\cup A_j$ whose two sides both have positive value for $i$.",
+      "id": "zero-attainment",
+      "lean_fragment": "def WeakMonotonePMMS.ZeroScorePair {n m : ℕ} (v : WeakMonotonePMMS.Profile n m)\n    (owner : Fin m → Fin n) (i j : Fin n) : Prop :=\n  let pool := WeakMonotonePMMS.bundle owner i ∪ WeakMonotonePMMS.bundle owner j\n  i ≠ j ∧ v i (WeakMonotonePMMS.bundle owner i) = 0 ∧\n    ∃ left : Finset (Fin m),\n      left ⊆ pool ∧ 0 < v i left ∧ 0 < v i (pool \\ left)\n\n/-- The affirmative statement of the weak-monotone attainment branch of §6, item 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 3 ≤ n → n + 3 ≤ m →\n    ∃ v : WeakMonotonePMMS.Profile n m, WeakMonotonePMMS.NormalizedMonotone v ∧\n      ∀ owner : Fin m → Fin n,\n        ∃ i j : Fin n, WeakMonotonePMMS.ZeroScorePair v owner i j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c78a5090edb9fab0cab3868cd69f1bedb5fcd64",
+  "reading": {
+    "en": {
+      "contribution": "The formulation expresses zero attainment through a witness for every complete allocation. Some agent values her own bundle at zero and can split the union of her bundle and a rival's into two bundles she values positively. Replacing each positive value by one and keeping each zero gives a binary monotone profile in which a complete allocation satisfies exact pairwise maximin share precisely when its original score was positive.",
+      "credit": "Haoyu Wu, Zhe Hou and Jin Song Dong posed the question in the final clause of the third open problem in Section 6 of Sharp Nonexistence Threshold and Constant-Surplus Lifting for Pairwise Maximin Share, arXiv:2612.14349v1. Their Theorem 3 establishes the zero infimum, Proposition 3 gives the proved attainment boundaries, and Appendix A.7 gives the binary reduction and credits Babichenko and coauthors and Ghodsi and coauthors for the underlying two-agent obstruction. Its surplus-three extension is conditional on two solver outputs without independent proof certificates.",
+      "motivation": "With at least two agents and at least two more goods than agents, the best pairwise maximin share approximation factor can be arbitrarily small even at a fixed size. At exactly two surplus goods, every weakly monotone profile with at least three agents still has a positive optimum. This question asks whether at every size with at least three agents and at least three surplus goods some profile actually attains zero.",
+      "statement": "For every pair of integers $n\\ge 3$ and $m\\ge n+3$, does there exist a profile of normalized weakly monotone valuations for $n$ agents and $m$ indivisible goods whose optimal pairwise maximin share (PMMS) approximation factor is exactly zero?",
+      "title": "Zero attainment for weakly monotone pairwise maximin share"
+    },
+    "zh": {
+      "contribution": "形式化把零值可达表述为每个完整分配都有一个见证。某位参与者认为自己的物品束价值为零，却能把自己和另一位参与者的物品束的并集分成两份，并认为两份价值都为正。把所有正值改为一并保留零值得到二值单调剖面。同一个完整分配在二值剖面下满足精确两两最大最小份额，当且仅当它在原剖面下的分数为正。",
+      "credit": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 在《两两最大最小份额的尖锐不存在阈值与固定余量提升》（arXiv:2612.14349v1）第 6 节第 3 个开放问题的末分句提出本题。三位作者的定理 3 确定了零下确界，命题 3 给出了已证的可达边界，附录 A.7 给出了二值化归，并将两人的基础反例归于 Babichenko 等人和 Ghodsi 等人。附录中余量三的推广以两项缺少独立证明证书的求解器输出为条件。",
+      "motivation": "至少有两名参与者且物品比参与者至少多两件时，即使固定人数和物品数，最优两两最大最小份额近似因子也可以任意接近零。至少三人且余量恰为两件时，每个弱单调赋值剖面的最优因子仍为正。本题问至少三人且余量至少为三件的每个规模上，是否有一个剖面的最优因子实际等于零。",
+      "statement": "对每一对满足 $n\\ge 3$ 和 $m\\ge n+3$ 的整数，是否存在由 $n$ 名参与者对 $m$ 件不可分物品的归一化弱单调赋值组成的剖面，使其最优两两最大最小份额（PMMS）近似因子恰为零？",
+      "title": "弱单调赋值下的两两最大最小份额零值能否达到？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-092347-4330-WeakMonotonePMMSZeroAttainment",
+  "review_scope": {
+    "boundary_cases": "最小入域规模为三人六件。定理 3 在至少两人时给出两个单调类的固定规模下确界，余量至多一时为一，余量至少二时为零。命题 3 证明两人且至少四件物品时弱单调零值可达，至少三人且余量恰为二时每个二值单调剖面都有精确 PMMS 分配且每个弱单调剖面最优值为正，物品数至少等于人数时每个严格单调剖面最优值为正。附录 A.7 的余量三推广条件依赖完整的三人六件二值普查及零单件赋值、候选束至多两件的四人七件受限普查，两项均为无独立证明证书的 Z3 UNSAT 报告。",
+    "correspondence": {
+      "conclusion": "所选剖面在每个完整分配下都有一个由第一名参与者评价的相异有序对。该参与者的自束价值为零，且两束的并集存在两侧价值均严格为正的二分。这等价于该剖面的最优近似因子恰为零。",
+      "correspondence": "README 第 5、13 行与登记英文一致，登记中文保留同一组公式及量词。Target.lean 通过自然数、有限类型、非负实数和所有权函数表达同一范围。对固定分配，正基准当且仅当存在两侧均为正的二分，且对应的截断比值为零当且仅当自束价值为零。所有分配组成有限非空集，所以最大分数为零当且仅当每一分配的分数为零。",
+      "definitions": "第 2 节（PDF 第 2–3 页）定义非负实值赋值、空集归一化、包含下的弱单调、带标签的完整分配和允许空部件的二分。两束并集的两路份额是所有二分的较小侧赋值的最大值。单个分配在所有正基准有序对上取截断比值的最小值，空指标集取一，再对全部完整分配取最大值。",
+      "hypotheses": "n、m 是人数和物品数，满足包含等号的 3 ≤ n 和 n + 3 ≤ m。对每个这样的规模选取一个剖面。每个参与者对全部物品子集给出非负实值，空集取零，并对所有包含关系满足非严格不等式。",
+      "reviewer": "site-review-Smy014T8j2mkpLLiMI9-JbetnsqtqX8YqvYSVNyHWUY",
+      "scope": "冻结命题是这一末分句的肯定形式。第 6 节第 3 项前半关于 m = n + 2 时次模与加权覆盖类的精确下确界是同一编号下的另一问。定理 3、命题 3 和附录 A.7 为本题提供边界和化归。固定论文仍将所审断言列为开放问题。",
+      "source_statement": "固定论文 arXiv:2612.14349v1 第 6 节第 3 项末分句（PDF 第 7 页）问 n ≥ 3 且 m − n ≥ 3 时弱单调最优因子能否无条件达到零。第 3.3 节末段（PDF 第 5 页）重复了人数和余量范围。冻结 README 第 5 行明确展开为对每个符合范围的规模分别存在一个剖面的问句。"
+    },
+    "dependencies": "Target.lean 直接导入 Mathlib，并定义剖面、归一化弱单调谓词、分配束和零分见证。数学对应依赖有限集合上的极值可达及非负实数的次序。定理 3、命题 3、二值化和余量三求解器报告用于定位已有成果，冻结陈述只使用本文件的定义及 Mathlib 的基础类型与运算。",
+    "domains": "人数和物品数的整数约束保证二者均为自然数。Fin n、Fin m 枚举带标签的人和物品，Finset (Fin m) 表示全部子集，NNReal 表示全体非负实数。每个物品的所有者是一个参与者标签，标签原像与全部完整分配一一对应。二值剖面在附录 A.7 中作为与零值可达等价的化归，冻结目标的赋值域仍为非负实数。",
+    "nonvacuity": "入域时有至少三个人，常值所有权函数给出一个完整分配。对任意两束并集，空子集至少给出一个候选二分。若全部有序对的基准为零，分配分数取一。全零赋值剖面虽满足归一化和弱单调，其每个分配都得一，因而无法见证存在量词。",
+    "preparer": "site-publication-6c78a5090edb9fab0cab3868cd69f1bedb5fcd64",
+    "reviewer": "site-review-Smy014T8j2mkpLLiMI9-JbetnsqtqX8YqvYSVNyHWUY",
+    "source_sha256": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe",
+    "target_digest": "df5f19d5ea6cae633c22cf0ce9e394b0d517c5e686c4408f42eb2c64796182b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoyu Wu",
+      "Zhe Hou",
+      "Jin Song Dong"
+    ],
+    "locator": "Section 6, third open problem, final clause, PDF page 7. Section 3.3, PDF page 5, repeats the same question.",
+    "path": "README.md",
+    "prior_credit": "Wu, Hou and Dong posed this question in arXiv v1. Their Theorem 3 establishes the zero infimum, and Proposition 3 and Appendix A.7 give the proved attainment boundary cases and the binary support reduction. The surplus-three solver outputs in Appendix A.7 are reported as uncertified.",
+    "revision": "6c78a5090edb9fab0cab3868cd69f1bedb5fcd64",
+    "sha256": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe"
+  },
+  "source_digest": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe",
+  "sources": {
+    "README.md": {
+      "sha256": "7641876929b2bd56ace51635b5d324ce4b4e5cd961c0a39b0bc1955dec18fdfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev WeakMonotonePMMS.Profile (n m : ℕ) := Fin n → Finset (Fin m) → NNReal\n\ndef WeakMonotonePMMS.NormalizedMonotone {n m : ℕ} (v : WeakMonotonePMMS.Profile n m) : Prop :=\n  ∀ i : Fin n, v i ∅ = 0 ∧\n    ∀ S T : Finset (Fin m), S ⊆ T → v i S ≤ v i T\n\ndef WeakMonotonePMMS.bundle {n m : ℕ} (owner : Fin m → Fin n) (i : Fin n) : Finset (Fin m) :=\n  Finset.univ.filter fun g => owner g = i\n\n/-- A zero-valued own bundle and a bipartition with two positive-valued sides. -/\ndef WeakMonotonePMMS.ZeroScorePair {n m : ℕ} (v : WeakMonotonePMMS.Profile n m)\n    (owner : Fin m → Fin n) (i j : Fin n) : Prop :=\n  let pool := WeakMonotonePMMS.bundle owner i ∪ WeakMonotonePMMS.bundle owner j\n  i ≠ j ∧ v i (WeakMonotonePMMS.bundle owner i) = 0 ∧\n    ∃ left : Finset (Fin m),\n      left ⊆ pool ∧ 0 < v i left ∧ 0 < v i (pool \\ left)\n\n/-- The affirmative statement of the weak-monotone attainment branch of §6, item 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 3 ≤ n → n + 3 ≤ m →\n    ∃ v : WeakMonotonePMMS.Profile n m, WeakMonotonePMMS.NormalizedMonotone v ∧\n      ∀ owner : Fin m → Fin n,\n        ∃ i j : Fin n, WeakMonotonePMMS.ZeroScorePair v owner i j\n",
+    "state": "preparing",
+    "target_digest": "df5f19d5ea6cae633c22cf0ce9e394b0d517c5e686c4408f42eb2c64796182b2"
+  },
+  "target_id": "proposition"
+}
